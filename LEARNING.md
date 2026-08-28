@@ -1,70 +1,59 @@
-# Learning Notes
+# Learning Progress
 
-This file records concepts the learner understands during the project.
+This file tracks the concepts learned while building the AI Travel Agent.
 
-The purpose is not to document every line of code, but to build an architectural understanding of how the system works.
+The goal is not to memorize every line of code immediately.
 
-## Current Understanding
+The goal is to understand:
 
-### Git
+1. What each technology does
+2. Why it exists
+3. How the technologies connect
+4. Where it belongs in the architecture
+5. How to eventually build the system independently
 
-Git is a version-control system running locally on the computer.
+---
 
-It tracks changes to the project.
+# 1. Development Environment
 
-### GitHub
+- [x] VS Code
+- [x] Python
+- [x] Python virtual environments
+- [x] pip
+- [x] Node.js
+- [x] npm
+- [x] Git
+- [x] GitHub
+- [x] WSL 2
+- [x] Docker Desktop
+- [x] Docker Compose
 
-GitHub is the remote hosting platform for our Git repository.
+---
 
-### Git Repository
+# 2. Git & GitHub
 
-A Git repository is a project whose history is tracked by Git.
+- [x] Initialize a Git repository
+- [x] Create a GitHub repository
+- [x] Connect local repository to GitHub
+- [x] Create commits
+- [x] Push changes
+- [x] Understand tracked vs untracked files
+- [x] Understand `.gitignore`
+- [x] Understand Git branches at a basic level
 
-### Frontend
+Important concept:
 
-The frontend is the user-facing application.
-
-Our frontend will use React.
-
-### Backend
-
-The backend contains server-side application logic.
-
-Our backend will use Python and FastAPI.
-
-### API
-
-An API provides a structured way for different parts of a system to communicate.
-
-Our React frontend will communicate with FastAPI through HTTP/REST APIs.
-
-## Concepts To Learn
-
-- HTTP
-- REST
-- JSON
-- FastAPI
-- PostgreSQL
-- SQLAlchemy
-- React
-- LLMs
-- Embeddings
-- Vector databases
-- RAG
-- Tool/function calling
-- Agents
-- LangGraph
-- Voice AI
-- Automation
-- Docker
-- Cloud deployment
-
-## Learning Principle
-
-For every major technology, understand:
-
-1. What it is.
-2. Why we need it.
-3. Where it sits.
-4. How we use it.
-5. How it connects to the rest of the system.
+```text
+Working directory
+      ↓
+git add
+      ↓
+Staging area
+      ↓
+git commit
+      ↓
+Local Git history
+      ↓
+git push
+      ↓
+GitHub

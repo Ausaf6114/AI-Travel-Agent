@@ -1,86 +1,36 @@
-# Architectural Decisions
-
-## Decision 001 — Web First
-
-Decision:
-Build the web application before the mobile application.
-
-Reason:
-The primary learning goal is understanding full-stack and AI architecture. Web development allows us to focus on frontend/backend/API concepts without introducing native mobile complexity.
-
-Future:
-A React Native/Expo mobile client may use the same backend.
 
 ---
 
-## Decision 002 — Hosted AI Models First
+# 3. Replace `DECISIONS.md`
 
-Decision:
-Use hosted/API-based LLMs rather than local models.
+```markdown
+# Technical Decisions
 
-Reason:
-The goal is to learn application architecture and AI integration first.
-
----
-
-## Decision 003 — PostgreSQL
-
-Decision:
-Use PostgreSQL as the primary database.
-
-Reason:
-It is production-relevant and suitable for users, trips, preferences, conversations and bookings.
+This file records important architectural and technical decisions made during development and the reason behind them.
 
 ---
 
-## Decision 004 — pgvector Initially
+## Decision 001 — Web Application First
 
-Decision:
-Use pgvector initially for vector storage/search.
+### Decision
 
-Reason:
-It allows us to learn vector search while keeping infrastructure simple through PostgreSQL.
+Build the first version as a web application rather than starting with Android/iOS.
 
-Dedicated vector databases can be evaluated later.
+### Reason
 
----
+The goal is to learn the complete software architecture first:
 
-## Decision 005 — Grok/xAI Initially
-
-Decision:
-Use a hosted Grok/xAI API as the initial LLM provider.
-
-Reason:
-It provides the capabilities required for our planned AI and tool-calling workflows.
-
-The application should keep the LLM layer replaceable.
-
----
-
-## Decision 006 — Mock Booking First
-
-Decision:
-Use simulated booking workflows before real-money booking.
-
-Reason:
-Real travel booking introduces payments, commercial requirements, availability, cancellations and other complexities.
-
----
-
-## Decision 007 — Human Approval
-
-Decision:
-Require explicit user approval before consequential actions.
-
-Reason:
-The AI should not independently make purchases or bookings.
-
----
-
-## Decision 008 — Progressive Complexity
-
-Decision:
-Introduce technologies only when the project reaches the problem they solve.
-
-Reason:
-This keeps the learning process understandable and avoids unnecessary infrastructure.
+```text
+Frontend
+    ↓
+Backend
+    ↓
+Database
+    ↓
+AI
+    ↓
+External APIs
+    ↓
+Agents
+    ↓
+Deployment

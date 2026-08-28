@@ -1,72 +1,96 @@
 # Project Memory
 
-## Current Phase
+## Project
 
-Phase 0 — Foundation
+**Name:** AI Travel Agent
 
-## Current Status
+**Current Goal:**
+Build an AI-powered travel planning application that progressively evolves from a basic CRUD web application into a voice-enabled, RAG-powered, tool-using, agentic travel assistant.
 
-Development environment has been audited and is ready.
+The application should eventually allow a user to provide information such as:
 
-Git has been initialized and configured.
+- Destination
+- Travel dates
+- Budget
+- Interests
+- Number of travelers
+- Preferences
 
-A private GitHub repository has been created and connected as the remote repository.
+The system should then help plan a trip, generate itineraries, retrieve relevant information, use external travel APIs/tools, and eventually assist with bookings through an agentic workflow.
 
-The local project structure has been created.
+---
 
-## Completed
+# Current Development Stage
 
-- Python installed
-- pip installed
-- Git installed
-- Node.js installed
-- npm verified
-- VS Code project created
-- Git repository initialized
-- Git identity configured
-- GitHub repository created
-- GitHub remote connected
-- backend/ directory created
-- frontend/ directory created
-- .gitignore created
-- Project documentation files created
+## Current Milestone
 
-## Current Documentation
+**Backend Foundation + PostgreSQL**
 
-- README.md
-- PRD.md
-- ARCHITECTURE.md
-- RULES.md
-- PHASES.md
-- DESIGN.md
-- MEMORY.md
-- DECISIONS.md
-- LEARNING.md
+The basic backend infrastructure is working.
 
-## Current Next Step
+---
 
-Complete documentation setup, make the first Git commit, and push the project to GitHub.
+# Environment Setup
 
-Then begin Phase 1 — FastAPI Backend.
+The development environment currently includes:
 
-## Important Decisions
+- Windows
+- VS Code
+- Python 3.13.3
+- pip
+- Node.js 22.14.0
+- npm
+- Git
+- GitHub
+- WSL 2
+- Docker Desktop
+- Docker Compose
 
-- Web application first.
-- Mobile application later.
-- No local ML/LLM models initially.
-- Hosted AI APIs initially.
-- PostgreSQL as primary database.
-- pgvector as initial vector solution.
-- Grok/xAI as initial LLM provider.
-- LangGraph introduced later.
-- Mock booking before real booking.
-- Human approval required for consequential booking actions.
-- Progressive deployment throughout the project.
+Docker is working with the WSL 2 backend.
 
-## Known Issues
+---
 
-None currently.
+# Repository
 
-## Last Updated
+GitHub repository:
 
-Phase 0 setup.
+`AI-Travel-Agent`
+
+Git branch:
+
+`main`
+
+Git is connected to the GitHub remote.
+
+The project documentation files are stored in the repository.
+
+---
+
+# Current Project Structure
+
+```text
+AI-Travel-Agent/
+│
+├── backend/
+│   ├── .venv/
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   └── requirements.txt
+│
+├── frontend/
+│
+├── .env
+├── .gitignore
+├── docker-compose.yml
+│
+├── ARCHITECTURE.md
+├── DECISIONS.md
+├── DESIGN.md
+├── LEARNING.md
+├── MEMORY.md
+├── PHASES.md
+├── PRD.md
+├── README.md
+└── RULES.md
