@@ -1,40 +1,106 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import axios from "axios";
+import "./App.css";
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 function App() {
-  const [trips, setTrips] = useState([]);
-  const [error, setError] = useState("");
+  const [destination, setDestination] = useState("");
+  const [budget, setBudget] = useState("");
+  const [days, setDays] = useState("");
 
-  useEffect(() => {
-    axios
-      .get("http://127.0.0.1:8000/trips/")
-      .then((response) => {
-        setTrips(response.data);
-      })
-      .catch((error) => {
-        console.error(error);
-        setError("Could not connect to the backend.");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const createTrip = async (event) => {
+    event.preventDefault();
+
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const response = await axios.post(`${API_URL}/trips/`, {
+        destination,
+        budget: Number(budget),
+        days: Number(days),
       });
-  }, []);
+
+      setMessage(
+        `Trip created: ${response.data.destination} — ₹${response.data.budget} — ${response.data.days} days`
+      );
+
+      setDestination("");
+      setBudget("");
+      setDays("");
+    } catch (error) {
+      console.error(error);
+      setMessage("Could not create the trip.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <div>
-      <h1>AI Travel Agent</h1>
+    <main className="app">
+      <section className="hero">
+        <p className="eyebrow">AI TRAVEL AGENT</p>
 
-      <h2>Saved Trips</h2>
+        <h1>
+          Plan your next
+          <span> adventure.</span>
+        </h1>
 
-      {error && <p>{error}</p>}
+        <p className="subtitle">
+          Tell us where you want to go, your budget, and how much time you
+          have.
+        </p>
 
-      {trips.map((trip) => (
-        <div key={trip.id}>
-          <p>
-            <strong>{trip.destination}</strong>
-            {" — "}
-            ₹{trip.budget} — {trip.days} days
-          </p>
-        </div>
-      ))}
-    </div>
+        <form onSubmit={createTrip} className="trip-form">
+          <label>
+            Destination
+            <input
+              type="text"
+              placeholder="e.g. Bali"
+              value={destination}
+              onChange={(event) => setDestination(event.target.value)}
+              required
+            />
+          </label>
+
+          <div className="row">
+            <label>
+              Budget
+              <input
+                type="number"
+                placeholder="₹ 50,000"
+                value={budget}
+                onChange={(event) => setBudget(event.target.value)}
+                min="1"
+                required
+              />
+            </label>
+
+            <label>
+              Days
+              <input
+                type="number"
+                placeholder="5"
+                value={days}
+                onChange={(event) => setDays(event.target.value)}
+                min="1"
+                required
+              />
+            </label>
+          </div>
+
+          <button type="submit" disabled={loading}>
+            {loading ? "Creating..." : "Generate Trip →"}
+          </button>
+        </form>
+
+        {message && <p className="message">{message}</p>}
+      </section>
+    </main>
   );
 }
 
