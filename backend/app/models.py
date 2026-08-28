@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String
-from database import Base
+from app.database import Base
 
 
 class Trip(Base):
@@ -9,4 +9,3 @@ class Trip(Base):
     destination = Column(String, nullable=False)
     budget = Column(Integer, nullable=False)
     days = Column(Integer, nullable=False)
-    
