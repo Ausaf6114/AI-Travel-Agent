@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import ReactMarkdown from "react-markdown";
 import "./App.css";
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -12,6 +13,7 @@ function App() {
   const [travelStyle, setTravelStyle] = useState("");
 
   const [message, setMessage] = useState("");
+  const [itinerary, setItinerary] = useState("");
   const [loading, setLoading] = useState(false);
 
   const createTrip = async (event) => {
@@ -19,9 +21,11 @@ function App() {
 
     setLoading(true);
     setMessage("");
+    setItinerary("");
 
     try {
-      const response = await axios.post(`${API_URL}/trips/`, {
+      // Step 1: Create and save the trip
+      const tripResponse = await axios.post(`${API_URL}/trips/`, {
         destination,
         budget: Number(budget),
         days: Number(days),
@@ -29,18 +33,31 @@ function App() {
         travel_style: travelStyle,
       });
 
-      setMessage(
-        `Trip created: ${response.data.destination} — ₹${response.data.budget} — ${response.data.days} days`
+      // Get the ID of the newly created trip
+      const tripId = tripResponse.data.id;
+
+      setMessage("Trip created! AI is now planning your itinerary...");
+
+      // Step 2: Ask AI to generate itinerary for this trip
+      const itineraryResponse = await axios.post(
+        `${API_URL}/trips/${tripId}/itinerary`
       );
 
+      // Save AI response in React state
+      setItinerary(itineraryResponse.data.itinerary);
+
+      setMessage("Your AI travel itinerary is ready! ✈️");
+
+      // Clear form
       setDestination("");
       setBudget("");
       setDays("");
       setInterests("");
       setTravelStyle("");
+
     } catch (error) {
       console.error(error);
-      setMessage("Could not create the trip.");
+      setMessage("Could not generate the trip itinerary.");
     } finally {
       setLoading(false);
     }
@@ -123,11 +140,21 @@ function App() {
           </label>
 
           <button type="submit" disabled={loading}>
-            {loading ? "Creating..." : "Generate Trip →"}
+            {loading ? "AI is planning..." : "Generate Trip →"}
           </button>
         </form>
 
         {message && <p className="message">{message}</p>}
+
+        {itinerary && (
+          <section className="itinerary">
+            <h2>Your AI Travel Plan ✈️</h2>
+
+            <div className="itinerary-content">
+               <ReactMarkdown>{itinerary}</ReactMarkdown>
+            </div>
+          </section>
+        )}
       </section>
     </main>
   );

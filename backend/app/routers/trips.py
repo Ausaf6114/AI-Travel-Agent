@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import SessionLocal
 from app.models import Trip
 from app.schemas import TripCreate, TripResponse
-
+from app.services.itinerary_service import generate_itinerary
 
 router = APIRouter(
     prefix="/trips",
@@ -46,6 +46,39 @@ def get_trips(
     db: Session = Depends(get_db)
 ):
     return db.query(Trip).all()
+
+
+
+@router.post("/{trip_id}/itinerary")
+def create_itinerary(
+    trip_id: int,
+    db: Session = Depends(get_db)
+):
+    trip = (
+        db.query(Trip)
+        .filter(Trip.id == trip_id)
+        .first()
+    )
+
+    if not trip:
+        raise HTTPException(
+            status_code=404,
+            detail="Trip not found"
+        )
+
+    itinerary = generate_itinerary(
+        destination=trip.destination,
+        budget=trip.budget,
+        days=trip.days,
+        interests=trip.interests,
+        travel_style=trip.travel_style
+    )
+
+    return {
+        "trip_id": trip.id,
+        "destination": trip.destination,
+        "itinerary": itinerary
+    }
 
 
 @router.get("/{trip_id}", response_model=TripResponse)
