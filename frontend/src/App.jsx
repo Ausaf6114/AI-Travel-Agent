@@ -8,6 +8,8 @@ function App() {
   const [destination, setDestination] = useState("");
   const [budget, setBudget] = useState("");
   const [days, setDays] = useState("");
+  const [interests, setInterests] = useState("");
+  const [travelStyle, setTravelStyle] = useState("");
 
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -23,6 +25,8 @@ function App() {
         destination,
         budget: Number(budget),
         days: Number(days),
+        interests,
+        travel_style: travelStyle,
       });
 
       setMessage(
@@ -32,6 +36,8 @@ function App() {
       setDestination("");
       setBudget("");
       setDays("");
+      setInterests("");
+      setTravelStyle("");
     } catch (error) {
       console.error(error);
       setMessage("Could not create the trip.");
@@ -51,8 +57,7 @@ function App() {
         </h1>
 
         <p className="subtitle">
-          Tell us where you want to go, your budget, and how much time you
-          have.
+          Tell us where you want to go, your budget, and how you like to travel.
         </p>
 
         <form onSubmit={createTrip} className="trip-form">
@@ -92,6 +97,30 @@ function App() {
               />
             </label>
           </div>
+
+          <label>
+            Interests
+            <input
+              type="text"
+              placeholder="e.g. beaches, food, adventure"
+              value={interests}
+              onChange={(event) => setInterests(event.target.value)}
+            />
+          </label>
+
+          <label>
+            Travel Style
+            <select
+              value={travelStyle}
+              onChange={(event) => setTravelStyle(event.target.value)}
+            >
+              <option value="">Select your travel style</option>
+              <option value="budget">Budget</option>
+              <option value="backpacking">Backpacking</option>
+              <option value="relaxed">Relaxed</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </label>
 
           <button type="submit" disabled={loading}>
             {loading ? "Creating..." : "Generate Trip →"}

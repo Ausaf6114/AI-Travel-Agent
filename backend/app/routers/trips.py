@@ -29,7 +29,9 @@ def create_trip(
     trip = Trip(
         destination=trip_data.destination,
         budget=trip_data.budget,
-        days=trip_data.days
+        days=trip_data.days,
+        interests=trip_data.interests,
+        travel_style=trip_data.travel_style
     )
 
     db.add(trip)
@@ -87,6 +89,8 @@ def update_trip(
     trip.destination = trip_data.destination
     trip.budget = trip_data.budget
     trip.days = trip_data.days
+    trip.interests = trip_data.interests
+    trip.travel_style = trip_data.travel_style
 
     db.commit()
     db.refresh(trip)
