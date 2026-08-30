@@ -4,8 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import SessionLocal
 from app.models import Trip
 from app.schemas import TripCreate, TripResponse
-from app.services.itinerary_service import generate_itinerary
-
+from app.agents.itinerary import generate_itinerary
 router = APIRouter(
     prefix="/trips",
     tags=["Trips"]
