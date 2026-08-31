@@ -1,23 +1,27 @@
-from app.services.rag_service import (
-    load_knowledge,
-    search_knowledge
+from app.rag.rag_service import (
+    get_destination_context
 )
 
 
-# Load knowledge into ChromaDB
-result = load_knowledge()
+query = (
+    "What adventurous activities and trekking "
+    "options are available?"
+)
 
-print("\nKnowledge loaded:")
-print(result)
+
+destination = "Manali"
 
 
-# Test semantic search
-query = "I want to visit a royal city with beautiful palaces and lakes"
+context = get_destination_context(
 
-results = search_knowledge(query)
+    query=query,
 
-print("\nSEARCH RESULTS:\n")
+    destination=destination,
 
-for document in results["documents"][0]:
-    print(document)
-    print("-" * 60)
+    n_results=5
+)
+
+
+print("\n===== FINAL RAG CONTEXT =====\n")
+
+print(context)
